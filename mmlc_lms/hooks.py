@@ -22,4 +22,8 @@ doc_events = {
 }
 
 # 0.4.0: codziennie wypisuje ręczne zapisy po dacie końca
-scheduler_events = {"daily": ["mmlc_lms.dostep.api.wygas_reczne"]}
+# 0.5.0: co 10 minut przypomnienia o szkoleniu na żywo (mmlc_lms/przypomnienia/)
+scheduler_events = {
+	"daily": ["mmlc_lms.dostep.api.wygas_reczne"],
+	"cron": {"*/10 * * * *": ["mmlc_lms.przypomnienia.api.wyslij"]},
+}

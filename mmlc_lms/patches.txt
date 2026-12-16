@@ -2,3 +2,4 @@
 
 [post_model_sync]
 mmlc_lms.patches.v0_4.pola_dostepu
+mmlc_lms.patches.v0_5.pola_przypomnien

@@ -43,3 +43,20 @@ tak jak kupiony w Easycart.
 - Ślad w dzienniku „MMLC Zdarzenie Easycart”: `reczny_wypis`, `reczne_wygasniecie`, `reczny_przejety`.
 - Pola dodaje patch `mmlc_lms.patches.v0_4.pola_dostepu` przy `migrate`. Zapisy sprzed 0.4.0 nie mają daty i nie wygasają.
 - Logika: `mmlc_lms/dostep/logika.py`, testy `testy/test_dostep.py`.
+
+## Przypomnienia o szkoleniu na żywo (0.5.0)
+
+Platforma sama przypomina o szkoleniu każdemu zapisanemu na kurs (zakup w Easycart i zapis ręczny), z kursy@mmlc.pl.
+Wcześniej robiły to kampanie w MailerLite, które docierały tylko do osób już będących w MailerLite.
+
+- Kurs musi mieć dwa pola: `mmlc_start` (start szkolenia, czas Warszawy) i `mmlc_pokoj` (link do pokoju ClickMeeting).
+  Wypełnia je panel treści na mmlc.pl razem z `mmlc_termin`.
+- Co 10 minut (`scheduler_events`, `cron`) `mmlc_lms.przypomnienia.api.wyslij` wysyła dwa maile: dzień przed o godzinie
+  startu i godzinę przed startem. Kto zapisze się po godzinie pierwszego maila, dostaje tylko drugi. Po starcie nic nie wychodzi.
+- Znaczniki `mmlc_przypomnienie_1` i `_2` na `LMS Enrollment` trzymają start, dla którego mail poszedł. Zmiana terminu
+  w kursie unieważnia je, więc przypomnienia wyjdą ponownie na nowy termin.
+- Mail i znacznik zapisują się w jednej transakcji (`frappe.sendmail` dopisuje do kolejki). Błąd jednej osoby trafia do
+  Error Log („Przypomnienie o szkoleniu”) i nie zatrzymuje pozostałych.
+- Szablon `mmlc_lms/przypomnienia/szablon.html` generuje `../maile/build.py` (podgląd w `../maile/podglad/przypomnienie-*.html`).
+- Pola dodaje patch `mmlc_lms.patches.v0_5.pola_przypomnien` przy `migrate`.
+- Logika: `mmlc_lms/przypomnienia/logika.py`, testy `testy/test_przypomnienia.py`.
